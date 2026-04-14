@@ -127,12 +127,11 @@ println("optimization")
 #using Cbc
 #optimize!(m, with_optimizer(Cbc.Optimizer, logLevel=1))
 
-using Cbc
+#using Cbc
 set_optimizer(m, Cbc.Optimizer)
 set_optimizer_attribute(m, "logLevel", 1)
 optimize!(m)
 
 
-# j'ai pas gurobi
-# using Gurobi
-# optimize!(m, with_optimizer(Gurobi.Optimizer))
+using Gurobi
+optimize!(m, with_optimizer(Gurobi.Optimizer))
